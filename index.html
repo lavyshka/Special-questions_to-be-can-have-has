@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>👹 ШРЕК · БОЛОТО ВОПРОСОВ · GOT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Comic Neue', 'Chalkboard', cursive, sans-serif;
+        }
+
+        body {
+            background: #1f3b2c;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem 0.8rem 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 🔮 ДИНАМИЧЕСКИЙ ПЛАВАЮЩИЙ ФОН */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            background: #4b8c4b;
+            border-radius: 60% 40% 50% 50%;
+            opacity: 0.15;
+            filter: blur(6px) drop-shadow(0 0 8px #79c279);
+            animation: floatAround 18s infinite ease-in-out;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            33% { transform: translate(4vw, -6vh) rotate(120deg) scale(1.2); }
+            66% { transform: translate(-3vw, 8vh) rotate(240deg) scale(0.9); }
+            100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+        }
+
+        /* 8 разных зеленых плавашек */
+        .float-item:nth-child(1) { width: 200px; height: 280px; top: 5%; left: -5%; background: #327a32; animation-duration: 22s; }
+        .float-item:nth-child(2) { width: 350px; height: 250px; bottom: 0; right: -5%; background: #5fa35f; animation-duration: 27s; opacity: 0.2; }
+        .float-item:nth-child(3) { width: 150px; height: 200px; top: 40%; left: 70%; background: #2e8b57; animation-duration: 19s; }
+        .float-item:nth-child(4) { width: 400px; height: 300px; top: 70%; left: 10%; background: #3b6e3b; animation-duration: 31s; opacity: 0.1; }
+        .float-item:nth-child(5) { width: 180px; height: 180px; top: 10%; right: 5%; background: #6f9e6f; animation-duration: 24s; }
+        .float-item:nth-child(6) { width: 280px; height: 200px; bottom: 15%; left: 40%; background: #437343; animation-duration: 29s; }
+        .float-item:nth-child(7) { width: 120px; height: 300px; top: 50%; left: -2%; background: #57a057; animation-duration: 20s; }
+        .float-item:nth-child(8) { width: 500px; height: 200px; bottom: -5%; right: 10%; background: #1f5a1f; animation-duration: 35s; opacity: 0.12; }
+
+        .swamp-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .swamp-header h1 {
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: 800;
+            color: #f5e6d3;
+            text-shadow: 4px 4px 0 #2d5a3a, 6px 6px 0 #1f3b1f, 0 0 15px #b3ffb0;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            padding: 0 0.3rem;
+        }
+
+        /* ПРАВИЛА — АДАПТИВНЫЕ СТОЛБИКИ */
+        .rule-panel {
+            background: #3c6b42dd;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 4px solid #5d8c4e;
+            border-radius: 50px 50px 30px 30px;
+            padding: 1.5rem 1rem;
+            margin: 0.2rem 0 2rem 0;
+            width: 100%;
+            max-width: 1300px;
+            box-shadow: 0 12px 0 #2d4a2d, 0 20px 20px #00000055;
+            position: relative;
+            z-index: 10;
+        }
+
+        .rule-panel::before {
+            content: "🐌";
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            background: #4f824f;
+            padding: 0 15px;
+            border-radius: 60px;
+            border: 3px solid #a5c982;
+            transform: rotate(-8deg);
+            box-shadow: 0 5px 0 #235523;
+        }
+
+        .rule-columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem 0.8rem;
+        }
+
+        .col {
+            flex: 1 1 160px;
+            min-width: 140px;
+            background: #7ea86b;
+            padding: 1.2rem 0.4rem;
+            border-radius: 35px 35px 20px 20px;
+            border: 4px solid #446633;
+            box-shadow: inset 0 -4px 0 #335a26, 0 7px 0 #365a29;
+            text-align: center;
+        }
+
+        .col h3 {
+            font-size: clamp(1.3rem, 4vw, 1.9rem);
+            color: #ffe9ab;
+            text-shadow: 2px 2px 0 #4d7337;
+            margin-bottom: 1rem;
+            border-bottom: 3px dotted #c7f0a7;
+            padding-bottom: 0.3rem;
+        }
+
+        .word-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        .word-item {
+            font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+            font-weight: bold;
+            color: #1a3b1a;
+            background: #e3f0cb;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            border: 3px solid #517a39;
+            box-shadow: 0 4px 0 #395e29;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .word-item span { font-size: 1.4rem; margin-right: 6px; }
+
+        .small-note {
+            font-size: clamp(0.9rem, 2.8vw, 1.3rem);
+            color: #efffcf;
+            background: #557c44;
+            border-radius: 30px;
+            padding: 0.2rem 0.6rem;
+            margin-top: 0.6rem;
+            border: 2px solid #a7cf89;
+        }
+
+        /* СЕТКА КАРТОЧЕК (АДАПТИВ) */
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.8rem 1.2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .card {
+            flex: 0 1 min(100%, 340px);
+            width: 100%;
+            max-width: 360px;
+            background: linear-gradient(145deg, #9fc18b, #6f9259);
+            border: 5px solid #475f39;
+            border-radius: 50px 50px 35px 35px;
+            box-shadow: 0 15px 0 #2f4d2f, 0 20px 20px rgba(0, 0, 0, 0.4);
+            padding: 1.5rem 1rem 1.2rem;
+            transition: transform 0.15s ease;
+            position: relative;
+            margin: 0 0.3rem;
+        }
+
+        .card::before, .card::after {
+            content: "";
+            position: absolute;
+            top: -15px;
+            width: 30px;
+            height: 40px;
+            background: #61854b;
+            border-radius: 80% 20% 40% 40%;
+            border: 4px solid #3e6032;
+            box-shadow: inset -3px -3px 0 #3a5830;
+            z-index: -1;
+        }
+        .card::before { left: 15px; transform: rotate(-20deg); }
+        .card::after { right: 15px; transform: rotate(20deg); }
+
+        .card .eyes {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 0 5px;
+        }
+        .card .eyes span {
+            background: #f5f2cf;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 3px solid #2f4620;
+            box-shadow: 0 5px 0 #49633b, inset 0 0 0 4px #272d1b;
+            position: relative;
+        }
+        .card .eyes span::after {
+            content: "•";
+            font-size: 1.8rem;
+            color: #1f2e0e;
+            position: absolute;
+            top: -4px;
+            left: 6px;
+        }
+
+        .sentence {
+            font-size: clamp(1.5rem, 5vw, 1.9rem);
+            font-weight: 700;
+            color: #1e2f12;
+            background: #ebf5d6;
+            padding: 0.7rem 0.5rem;
+            border-radius: 30px 30px 15px 15px;
+            text-align: center;
+            border: 3px solid #3b6230;
+            box-shadow: inset 0 -3px 0 #a6bb8a;
+            margin: 10px 0 15px;
+            word-break: break-word;
+        }
+
+        .question-block {
+            background: #56803d;
+            padding: 0.9rem 0.7rem;
+            border-radius: 25px 25px 20px 20px;
+            border: 3px solid #335a26;
+            box-shadow: inset 0 2px 5px #b5d89e;
+        }
+
+        .q-item {
+            font-size: clamp(1.2rem, 3.8vw, 1.4rem);
+            font-weight: 600;
+            color: #f9f2c0;
+            text-shadow: 2px 2px 0 #386035;
+            margin: 0.7rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .q-line {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .q-line code {
+            font-size: clamp(1.3rem, 4vw, 1.6rem);
+            background: #325f2b;
+            color: #f5ffbe;
+            padding: 0 6px;
+            border-radius: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .answer-input {
+            flex: 1 1 140px;
+            min-width: 130px;
+            padding: 0.5rem 0.8rem;
+            border-radius: 40px;
+            border: 3px solid #7ca06b;
+            background: #f0f7da;
+            font-size: clamp(1rem, 3.5vw, 1.3rem);
+            color: #1f3b1a;
+            font-weight: 500;
+            outline: none;
+        }
+
+        .check-btn {
+            background: #b1b976;
+            border: none;
+            border-radius: 40px;
+            padding: 0.4rem 1rem;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            font-weight: bold;
+            color: #1e3d1e;
+            border: 2px solid #4f7842;
+            box-shadow: 0 4px 0 #3b6130;
+            cursor: pointer;
+            transition: 0.05s linear;
+            white-space: nowrap;
+        }
+
+        .check-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #3b6130; }
+
+        .feedback {
+            font-size: clamp(1rem, 3.2vw, 1.2rem);
+            margin-top: 4px;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            background: #2c532c;
+            color: #e2ffc7;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            word-break: break-word;
+        }
+
+        .correct-fb { background: #3f9142; color: #ffffff; }
+        .wrong-fb { background: #a1583a; color: #ffefcf; }
+
+        .show-answers-btn {
+            background: #805e20;
+            border: none;
+            color: #eddea4;
+            font-size: clamp(1.4rem, 5vw, 2rem);
+            font-weight: bold;
+            padding: 0.7rem 1.8rem;
+            margin: 2.5rem 0 1rem;
+            border-radius: 80px;
+            box-shadow: 0 8px 0 #4f3d16;
+            cursor: pointer;
+            border: 3px solid #aa8833;
+            z-index: 15;
+            position: relative;
+        }
+
+        .onion-footer {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.5rem 0 0.5rem;
+            color: #cdcca0;
+            font-size: clamp(1.1rem, 4vw, 1.4rem);
+            background: #2e522ed0;
+            backdrop-filter: blur(2px);
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            border: 2px solid #7ca06b;
+            z-index: 10;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ПЛАВАЮЩИЙ ЗЕЛЁНЫЙ ФОН -->
+<div class="floating-bg">
+    <div class="float-item"></div>
+    <div class="float-item"></div>
+    <div class="float-item"></div>
+    <div class="float-item"></div>
+    <div class="float-item"></div>
+    <div class="float-item"></div>
+    <div class="float-item"></div>
+    <div class="float-item"></div>
+</div>
+
+<div class="swamp-header">
+    <h1>👹 SHREK'S SWAMP QUIZ 👹</h1>
+</div>
+
+<!-- ЧЕТЫРЕ СТОЛБИКА ПРАВИЛ (как ты обновил) -->
+<div class="rule-panel">
+    <div class="rule-columns">
+        <!-- 1. QUESTION WORDS -->
+        <div class="col">
+            <h3>❓ QUESTION WORDS</h3>
+            <div class="word-list">
+                <div class="word-item"><span>👤</span> Who</div>
+                <div class="word-item"><span>📍</span> Where</div>
+                <div class="word-item"><span>⏰</span> When</div>
+                <div class="word-item"><span>📦</span> What</div>
+                <div class="word-item"><span>🤔</span> How(old)</div>
+            </div>     
+        </div>
+
+        <!-- 2. HELPERS (am/is/are/can + have/has) -->
+        <div class="col">
+            <h3>⚡ HELPERS</h3>
+            <div class="word-list">
+                <div class="word-item"><span></span> am</div>
+                <div class="word-item"><span></span> is</div>
+				<div class="word-item"><span></span> are</div>
+				<div class="word-item"><span></span> can</div>
+				<div class="word-item"><span>🔵</span> have</div>
+				<div class="word-item"><span>🟢</span> has</div>
+            </div>            
+        </div>
+
+        <!-- 3. SUBJECTS -->
+        <div class="col">
+            <h3>🧑‍🌾 SUBJECTS</h3>
+            <div class="word-list">
+                <div class="word-item"><span>🧔</span> he</div>
+                <div class="word-item"><span>👧</span> she</div>
+                <div class="word-item"><span>🦮</span> the dog</div>
+                <div class="word-item"><span>👨‍👩‍👧</span> people</div>
+                <div class="word-item"><span>📚</span> books</div>
+                <div class="word-item"><span>🧅</span> Shrek</div>
+            </div>
+        </div>
+
+        <!-- 4. OTHER (from? / got?) -->
+        <div class="col">
+            <h3>✅ OTHER</h3>
+            <div class="word-list">
+                <div class="word-item"><span></span> from?</div>
+                <div class="word-item"><span>🔵🟢</span> got?</div>
+            </div>
+            <div class="small-note">"got" with have/has</div>
+        </div>
+    </div>
+</div>
+
+<!-- КАРТОЧКИ С ПОЛЯМИ ВВОДА И КНОПКАМИ ПРОВЕРКИ -->
+<div class="cards-grid" id="cardsContainer"></div>
+
+<button class="show-answers-btn" id="donkeyBtn">🧅 DONKEY the cheater! 🧅</button>
+<div class="onion-footer">🐸 type your questions – check each answer  🐸</div>
+
+<script>
+    (function() {
+        const cardsData = [
+            { sentence: "The dog is in the garden.", q1: "Who is in the garden?", q2: "Where is the dog?" },
+            { sentence: "My books are on the table.", q1: "What is on the table?", q2: "Where are my books?" },
+            { sentence: "My brother can swim very fast.", q1: "Who can swim very fast?", q2: "How can my brother swim?" },
+            { sentence: "We have got a new car.", q1: "Who has got a new car?", q2: "What have we got?" },
+            { sentence: "She is from London.", q1: "Who is from London?", q2: "Where is she from?" },
+            { sentence: "They have got two cats.", q1: "Who has got two cats?", q2: "What have they got?" },
+            { sentence: "The children are in the park.", q1: "Who is in the park?", q2: "Where are the children?" },
+            { sentence: "He can play the guitar.", q1: "Who can play the guitar?", q2: "What can he play?" },
+            { sentence: "My sister is ten years old.", q1: "Who is ten years old?", q2: "How old is my sister?" },
+            { sentence: "The pencils are in the pencil case.", q1: "What is in the pencil case?", q2: "Where are the pencils?" },
+            { sentence: "I am happy today.", q1: "Who is happy today?", q2: "How are you today?" },    
+            { sentence: "They can come on Monday.", q1: "Who can come on Monday?", q2: "When can they come?" }
+        ];
+
+        const container = document.getElementById('cardsContainer');
+
+        function normalize(str) {
+            return str.trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ').toLowerCase();
+        }
+
+        cardsData.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.setAttribute('data-index', idx);
+
+            const eyesDiv = document.createElement('div');
+            eyesDiv.className = 'eyes';
+            eyesDiv.innerHTML = '<span></span><span></span>';
+            card.appendChild(eyesDiv);
+
+            const sentDiv = document.createElement('div');
+            sentDiv.className = 'sentence';
+            sentDiv.textContent = item.sentence;
+            card.appendChild(sentDiv);
+
+            const qBlock = document.createElement('div');
+            qBlock.className = 'question-block';
+
+            // вопрос 1
+            const q1Div = document.createElement('div');
+            q1Div.className = 'q-item';
+            q1Div.innerHTML = `
+                <div class="q-line">
+                    <code>${item.q1.split(' ')[0]}…?</code>
+                    <input type="text" class="answer-input" id="input_${idx}_0" placeholder="type question..." inputmode="text">
+                    <button class="check-btn" data-card="${idx}" data-q="0">✔ check</button>
+                </div>
+                <div id="fb_${idx}_0" class="feedback"></div>
+            `;
+            qBlock.appendChild(q1Div);
+
+            // вопрос 2
+            const q2Div = document.createElement('div');
+            q2Div.className = 'q-item';
+            q2Div.innerHTML = `
+                <div class="q-line">
+                    <code>${item.q2.split(' ')[0]}…?</code>
+                    <input type="text" class="answer-input" id="input_${idx}_1" placeholder="type question..." inputmode="text">
+                    <button class="check-btn" data-card="${idx}" data-q="1">✔ check</button>
+                </div>
+                <div id="fb_${idx}_1" class="feedback"></div>
+            `;
+            qBlock.appendChild(q2Div);
+
+            card.appendChild(qBlock);
+            container.appendChild(card);
+        });
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('check-btn')) {
+                const cardIdx = e.target.getAttribute('data-card');
+                const qIdx = e.target.getAttribute('data-q');
+                const inputField = document.getElementById(`input_${cardIdx}_${qIdx}`);
+                const feedbackDiv = document.getElementById(`fb_${cardIdx}_${qIdx}`);
+                const userAnswer = inputField.value;
+                const correctAnswer = cardsData[cardIdx][qIdx === '0' ? 'q1' : 'q2'];
+
+                const normalizedUser = normalize(userAnswer);
+                const normalizedCorrect = normalize(correctAnswer);
+
+                const isCorrect = (normalizedUser === normalizedCorrect);
+
+                if (isCorrect) {
+                    feedbackDiv.textContent = '✅ good answer!';
+                    feedbackDiv.className = 'feedback correct-fb';
+                } else {
+                    feedbackDiv.textContent = `❌ try again. (expected: "${correctAnswer}")`;
+                    feedbackDiv.className = 'feedback wrong-fb';
+                }
+            }
+        });
+
+        document.getElementById('donkeyBtn').addEventListener('click', function(){
+            alert('🧅 NO HINTS! CHECK EACH QUESTION YOURSELF! 🧅');
+        });
+    })();
+</script>
+</body>
+</html>
